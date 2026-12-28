@@ -272,7 +272,7 @@ class BgmiFocusVpnService : VpnService() {
                         val len = try {
                             Os.read(pfd.fileDescriptor, readBuffer, 0, readBuffer.size)
                         } catch (e: ErrnoException) {
-                            if (e.errno == OsConstants.EAGAIN || e.errno == OsConstants.EWOULDBLOCK) {
+                            if (e.errno == OsConstants.EAGAIN) {
                                 break
                             }
                             throw e
