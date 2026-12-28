@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer tactical shield -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M54,22 L78,31 V53 C78,68 67.5,80.5 54,86 C40.5,80.5 30,68 30,53 V31 Z" />
+    <!-- Inner obsidian shield -->
+    <path
+        android:fillColor="#08121E"
+        android:pathData="M54,28 L72,35 V52.5 C72,64.2 64.1,74.2 54,79 C43.9,74.2 36,64.2 36,52.5 V35 Z" />
+    <!-- Crosshair target ring -->
+    <path
+        android:strokeColor="#00E676"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000"
+        android:pathData="M54,42 A11,11 0 1,1 53.99,42 Z" />
+    <!-- Crosshair ticks -->
+    <path
+        android:strokeColor="#00E676"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M54,36 V42 M54,64 V70 M37,53 H43 M65,53 H71" />
+    <!-- Center lock dot -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M54,49.5 A3.5,3.5 0 1,1 53.99,49.5 Z" />
+</vector>

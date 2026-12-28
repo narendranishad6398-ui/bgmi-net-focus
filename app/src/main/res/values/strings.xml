@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BGMI NetFocus</string>
+    <string name="brand_title">BGMI NETFOCUS</string>
+    <string name="brand_subtitle">Tactical Network Lock</string>
+
+    <string name="status_standby">STANDBY</string>
+    <string name="status_active">FOCUS LOCKED</string>
+    <string name="status_boost_only">BOOST ACTIVE</string>
+
+    <string name="btn_boost_launch">BOOST &amp; LAUNCH BGMI</string>
+    <string name="btn_open_game">OPEN BGMI</string>
+    <string name="btn_stop_focus">STOP FOCUS</string>
+    <string name="btn_test_ping">TEST</string>
+    <string name="btn_manage_apps">Manage Apps</string>
+    <string name="btn_pick_game">Change Game</string>
+
+    <string name="tile_label">BGMI Focus</string>
+    <string name="tile_label_active">BGMI ON</string>
+    <string name="channel_focus_name">BGMI Focus Status</string>
+    <string name="channel_focus_desc">Shows live ping, jitter, and blocked background packets while Focus Mode is active.</string>
+    <string name="notif_action_open_game">Open BGMI</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <string name="honest_footer">No root • Zero VPN routing on BGMI (0 ms added ping, original IP) • Only non-selected background apps are blocked locally on your device.</string>
+
+    <string name="title_app_manager">App Focus Manager</string>
+    <string name="subtitle_app_manager">Allowed apps bypass the firewall; blocked apps get 0 background data during BGMI.</string>
+    <string name="title_settings">Focus Settings</string>
+    <string name="hint_search_apps">Search installed apps...</string>
+</resources>
