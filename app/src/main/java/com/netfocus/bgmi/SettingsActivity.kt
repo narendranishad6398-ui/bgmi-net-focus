@@ -58,6 +58,17 @@ class SettingsActivity : AppCompatActivity() {
             } catch (_: Exception) {
             }
         }
+        findViewById<LinearLayout>(R.id.rowSettingsDevOptions).setOnClickListener {
+            try {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+            } catch (_: Exception) {
+                Toast.makeText(
+                    this,
+                    "Enable Developer Options by tapping Build Number 7 times in About Phone.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
     }
 
     override fun onResume() {

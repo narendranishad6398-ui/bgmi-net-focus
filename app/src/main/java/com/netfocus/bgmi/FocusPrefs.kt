@@ -29,6 +29,7 @@ object FocusPrefs {
     private const val KEY_CUSTOM_PING_PORT = "custom_ping_port"
     private const val KEY_ALLOWED_PACKAGES = "allowed_packages"
     private const val KEY_PRESET_INITIALIZED = "preset_initialized"
+    private const val KEY_AIM_BEST_SCORE = "aim_best_score"
 
     const val DEFAULT_BGMI_PACKAGE = "com.pubg.imobile"
 
@@ -250,5 +251,14 @@ object FocusPrefs {
         }
         result.addAll(getUserAllowedPackages(context))
         return result
+    }
+
+    fun getAimBestScore(context: Context): Int =
+        prefs(context).getInt(KEY_AIM_BEST_SCORE, 0)
+
+    fun setAimBestScore(context: Context, score: Int) {
+        if (score > getAimBestScore(context)) {
+            prefs(context).edit().putInt(KEY_AIM_BEST_SCORE, score).apply()
+        }
     }
 }

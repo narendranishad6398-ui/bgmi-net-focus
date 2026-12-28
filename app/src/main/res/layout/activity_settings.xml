@@ -342,6 +342,33 @@
                     android:contentDescription="Open"
                     android:src="@drawable/ic_chevron" />
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowSettingsDevOptions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_action_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Developer Options (Show Refresh Rate)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="Open"
+                    android:src="@drawable/ic_chevron" />
+            </LinearLayout>
         </LinearLayout>
 
     </LinearLayout>

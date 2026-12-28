@@ -77,6 +77,16 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
+        <activity
+            android:name=".AimTrainerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".SensitivityActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
         <service
             android:name=".BgmiFocusVpnService"
             android:exported="false"

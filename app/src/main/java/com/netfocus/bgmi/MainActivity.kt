@@ -76,6 +76,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var allowedSummaryText: TextView
     private lateinit var batteryStatusText: TextView
 
+    private lateinit var displayHzBadge: TextView
+    private lateinit var deviceTempText: TextView
+    private lateinit var freeRamText: TextView
+    private lateinit var batteryHealthText: TextView
+    private lateinit var thermalWarningBanner: TextView
+
     private val mainHandler = Handler(Looper.getMainLooper())
     private val pingMonitor by lazy { PingMonitor(this) }
     private var isUpdatingUi = false
@@ -93,6 +99,9 @@ class MainActivity : AppCompatActivity() {
             tickCount++
             if (tickCount % 4 == 0 && !FocusState.isActive) {
                 refreshNetworkSnapshot()
+                renderDeviceHealth()
+            } else if (tickCount % 4 == 0) {
+                renderDeviceHealth()
             }
             if (FocusState.isActive) {
                 updateSessionLabel()
@@ -160,6 +169,7 @@ class MainActivity : AppCompatActivity() {
         renderGameHeader()
         renderControls()
         refreshNetworkSnapshot()
+        renderDeviceHealth()
         renderState()
         updateBatteryRowLabel()
         mainHandler.removeCallbacks(uiTicker)
@@ -220,6 +230,12 @@ class MainActivity : AppCompatActivity() {
 
         allowedSummaryText = findViewById(R.id.allowedSummaryText)
         batteryStatusText = findViewById(R.id.batteryStatusText)
+
+        displayHzBadge = findViewById(R.id.displayHzBadge)
+        deviceTempText = findViewById(R.id.deviceTempText)
+        freeRamText = findViewById(R.id.freeRamText)
+        batteryHealthText = findViewById(R.id.batteryHealthText)
+        thermalWarningBanner = findViewById(R.id.thermalWarningBanner)
     }
 
     private fun wireActions() {
@@ -328,6 +344,28 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<LinearLayout>(R.id.rowNetworkSettings).setOnClickListener {
             openNetworkSettings()
+        }
+
+        findViewById<TextView>(R.id.btnAimTrainer).setOnClickListener {
+            startActivity(Intent(this, AimTrainerActivity::class.java))
+        }
+        findViewById<TextView>(R.id.btnSensitivityLab).setOnClickListener {
+            startActivity(Intent(this, SensitivityActivity::class.java))
+        }
+        findViewById<TextView>(R.id.btnDisplayHzSettings).setOnClickListener {
+            Toast.makeText(
+                this,
+                "Choose 120 Hz / High Refresh Rate, then select Smooth + Ultra Extreme in BGMI.",
+                Toast.LENGTH_LONG
+            ).show()
+            try {
+                startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS))
+            } catch (_: Exception) {
+                try {
+                    startActivity(Intent(Settings.ACTION_SETTINGS))
+                } catch (_: Exception) {
+                }
+            }
         }
     }
 
@@ -568,6 +606,52 @@ class MainActivity : AppCompatActivity() {
     private fun refreshNetworkSnapshot() {
         FocusState.networkSnapshot = NetworkDiagnostics.captureSnapshot(this)
         renderNetworkCard(FocusState.networkSnapshot)
+    }
+
+    private fun renderDeviceHealth() {
+        val health = DevicePerformance.captureHealth(this)
+        val disp = health.display
+        displayHzBadge.text = if (disp.supports120Hz) {
+            "${disp.currentHz}/${disp.maxHz} Hz"
+        } else {
+            "${disp.currentHz} Hz"
+        }
+        val hzOk = disp.currentHz >= 115
+        displayHzBadge.setBackgroundResource(
+            if (hzOk) R.drawable.bg_status_active else R.drawable.bg_status_standby
+        )
+        displayHzBadge.setTextColor(
+            ContextCompat.getColor(
+                this,
+                if (hzOk) R.color.accent_emerald else if (disp.supports120Hz) R.color.accent_amber else R.color.accent_cyan
+            )
+        )
+
+        deviceTempText.text = String.format(java.util.Locale.US, "%.1f°C", health.batteryTempC)
+        deviceTempText.setTextColor(
+            ContextCompat.getColor(
+                this,
+                when {
+                    health.batteryTempC >= 41f -> R.color.accent_crimson
+                    health.batteryTempC >= 37f -> R.color.accent_amber
+                    else -> R.color.accent_emerald
+                }
+            )
+        )
+
+        freeRamText.text = String.format(java.util.Locale.US, "%.1f GB", health.availRamGb)
+        batteryHealthText.text = if (health.batteryPercent >= 0) {
+            "${health.batteryPercent}%${if (health.isCharging) " ⚡" else ""}"
+        } else {
+            "--"
+        }
+
+        if (health.warnings.isNotEmpty()) {
+            thermalWarningBanner.visibility = View.VISIBLE
+            thermalWarningBanner.text = health.warnings.joinToString("\n• ", prefix = "• ")
+        } else {
+            thermalWarningBanner.visibility = View.GONE
+        }
     }
 
     private fun renderGameHeader() {
