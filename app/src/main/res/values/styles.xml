@@ -15,12 +15,12 @@
         <item name="android:windowBackground">@color/bg_root</item>
     </style>
 
-    <style name="Widget.Bgmi.Card">
+    <style name="Widget.Bgmi.Card" parent="">
         <item name="android:background">@drawable/bg_card</item>
         <item name="android:padding">16dp</item>
     </style>
 
-    <style name="Widget.Bgmi.ChipButton">
+    <style name="Widget.Bgmi.ChipButton" parent="">
         <item name="android:background">@drawable/bg_chip</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textSize">12sp</item>
@@ -34,7 +34,8 @@
     </style>
 
     <style name="AlertDialog.Dark" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
-        <item name="android:background">@color/bg_surface_elevated</item>
+        <item name="colorSurface">@color/bg_surface_elevated</item>
+        <item name="android:colorBackground">@color/bg_surface_elevated</item>
         <item name="colorPrimary">@color/accent_cyan</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
